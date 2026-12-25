@@ -94,7 +94,7 @@ function build(){
   cx=W/2;R=Math.min(W*0.42,(H*0.54-92)/1.7);cy=0;
   EX=Math.min(1.45,Math.max(1,W/H*0.95));EY=1;RG=Math.min(W*0.56,H*0.46);
   const avg=wEm.reduce((a,b)=>a+b,0)/N;
-  F=R*Math.sqrt(Math.PI*0.8/(1.25*(avg+0.55)*N*7.5));
+  F=R*Math.sqrt(Math.PI*0.8/(1.25*(avg+0.55)*N*8.25));
   F=clamp(F,W<520?3.0:3.6,18);
   LH=F*1.16;GAP=F*0.3;
   bloom=[];stemLeaf=[];amb=[];sparks=[];hearts=[];byPi=L.map(()=>[]);
@@ -260,7 +260,7 @@ function drawItem(it,t,fm){
   ctx.setTransform(cs,sn,-sn,cs,X*DPR,Y*DPR);
   if(ca>0.01){ctx.globalAlpha=ca;const q=sprite(it.pi,it.col);ctx.drawImage(q.c,-q.w/2,-q.h/2,q.w,q.h)}
   if(wa>0.01){ctx.globalAlpha=wa;const q=sprite(it.pi,'w');ctx.drawImage(q.c,-q.w/2,-q.h/2,q.w,q.h)}
-  it.dx=x;it.dy=y;
+  it.dx=X;it.dy=Y;
 }
 
 function draw(t){
